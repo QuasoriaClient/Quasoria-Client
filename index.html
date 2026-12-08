@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quasoria Client 26.2</title>
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 30%, #1a1f4a 0%, #070a1f 55%, #03050f 100%) fixed;
+    color: #e6ecff; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 18px; box-sizing: border-box;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .w { width: 100%; max-width: 780px; }
+  h1 { margin: 0 0 2px; text-align: center; font-size: 30px; letter-spacing: .06em; font-weight: 800;
+       background: linear-gradient(90deg, #ffd38a, #ff8ad8, #8ab4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .s { text-align: center; color: #9fb0e8; margin-bottom: 16px; letter-spacing: .2em; font-size: 13px; }
+  .g { display: flex; gap: 14px; flex-wrap: wrap; }
+  .c { flex: 1 1 320px; display: flex; flex-direction: column; border-radius: 16px; padding: 16px;
+       border: 1px solid rgba(150,175,255,.28); background: rgba(16,22,58,.78); }
+  .c.rec { border-color: rgba(255,190,110,.7); box-shadow: 0 0 0 1px rgba(255,190,110,.25), 0 8px 30px rgba(255,140,80,.15); }
+  .t { font-size: 18px; font-weight: 700; margin: 6px 0; }
+  .b { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; margin-right: 6px; }
+  .b1 { background: #ffb35c; color: #2a1600; } .b2 { background: #7fe0b0; color: #062417; } .b3 { background: rgba(255,255,255,.12); color: #cfd8ff; }
+  ul { margin: 6px 0 14px; padding-left: 18px; color: #c3cdf2; font-size: 13.5px; flex: 1; }
+  .btns { display: flex; gap: 10px; }
+  .btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; text-align: center;
+         padding: 11px 12px; border-radius: 11px; font-weight: 700; font-size: 15px; transition: transform .12s, filter .12s, background .12s; }
+  .btn:hover, .btn:focus { transform: translateY(-1px); filter: brightness(1.1); outline: none; }
+  .play { background: linear-gradient(135deg, #6d8bff, #a46dff); color: #fff; box-shadow: 0 4px 16px rgba(120,110,255,.35); }
+  .dl { background: rgba(255,255,255,.07); color: #dfe8ff; border: 1px solid rgba(160,190,255,.4); }
+  .dl small { font-weight: 500; color: #9fb0e8; white-space: nowrap; }
+  .btn { white-space: nowrap; }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .warn { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255,196,0,.09); border: 1px solid rgba(255,196,0,.35); color: #ffe7a8; font-size: 13.5px; }
+  .off { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(120,160,255,.08); border: 1px solid rgba(120,160,255,.28); color: #cdd9ff; font-size: 13px; }
+  .f { margin-top: 10px; text-align: center; color: #7d8ab8; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>QUASORIA CLIENT</h1>
+  <div class="s">26.2 &middot; CHOOSE YOUR BUILD</div>
+  <div class="g">
+    <div class="c rec">
+      <div><span class="b b1">Recommended</span><span class="b b3" id="last-live" hidden>Last used</span></div>
+      <div class="t">Quasoria Client (Chromium Client Base)</div>
+      <ul>
+        <li>Real Fabric <b>.jar</b> mods (Mods &rarr; Live Mods &rarr; Load .jar)</li>
+        <li>Built-in mods incl. Sodium, Mod Menu, Performance Mode</li>
+        <li>Heavier: needs a stronger device</li>
+      </ul>
+      <div class="btns">
+        <a class="btn play" data-e="live" href="quasoria-chromium.html">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</a>
+        <a class="btn dl" href="quasoria-chromium.html" download="quasoria-client-26.2-chromium.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download <small>78 MB</small></a>
+      </div>
+    </div>
+    <div class="c">
+      <div><span class="b b2">Best chance of working</span><span class="b b3" id="last-zeus" hidden>Last used</span></div>
+      <div class="t">Quasoria Client (Zeus Client Base)</div>
+      <ul>
+        <li>Quasoria <b>.lua / .zip</b> mods, commands and helper</li>
+        <li>Lighter, faster chunk loading</li>
+        <li>Pick this if the Chromium base crashes or freezes</li>
+      </ul>
+      <div class="btns">
+        <a class="btn play" data-e="zeus" href="quasoria-zeus.html">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</a>
+        <a class="btn dl" href="quasoria-zeus.html" download="quasoria-client-26.2-zeus.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download <small>65 MB</small></a>
+      </div>
+    </div>
+  </div>
+  <div class="warn">&#9888; <b>Both builds are WebAssembly (WASM)</b> and need a modern browser. The <b>Zeus Client base has a better chance of working</b> on your device, but the <b>Chromium Client base is still recommended</b>. If it crashes, come back to this page and pick Zeus.</div>
+  <div class="off">&#11015; <b>Play offline:</b> press <b>Download</b>, then open the saved <b>.html</b> file in your browser. It's a single file with everything inside, so no internet is needed (except for multiplayer).</div>
+  <div class="f">Live Mods engine: Chromium Client by maz_35 &middot; Zeus engine: Eaglercraft 26.2 Zeus</div>
+</div>
+<script>
+  (function () {
+    var KEY = "quasoria-engine", last = null;
+    try { last = localStorage.getItem(KEY); } catch (e) {}
+    if (last === "live" || last === "zeus") document.getElementById("last-" + last).hidden = false;
+    var plays = document.querySelectorAll("a.play");
+    for (var i = 0; i < plays.length; ++i) plays[i].addEventListener("click", function () {
+      try { localStorage.setItem(KEY, this.getAttribute("data-e")); } catch (e) {}
+      this.lastChild.nodeValue = "Loading\u2026";
+    });
+  })();
+</script>
+</body>
+</html>
